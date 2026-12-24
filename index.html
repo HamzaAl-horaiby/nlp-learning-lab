@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NLP Learning Lab Pro – أكاديمية معالجة اللغات الطبيعية التفاعلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <button class="icon-btn menu-toggle" onclick="toggleSidebar()" aria-label="القائمة">☰</button>
+    <div class="brand" onclick="navigate('home')">
+      <span class="brand-badge">NLP Lab Pro</span>
+      <span>أكاديمية معالجة اللغات الطبيعية</span>
+    </div>
+  </div>
+  <nav class="nav-links">
+    <button class="nav-btn active" data-view="home" onclick="navigate('home')">الرئيسية</button>
+    <button class="nav-btn" data-view="curriculum" onclick="navigate('curriculum')">المسار (13 وحدة)</button>
+    <button class="nav-btn" data-view="labs" onclick="navigate('labs')">المختبرات الحية (8)</button>
+    <button class="nav-btn" data-view="research" onclick="navigate('research')">الأبحاث العلمية</button>
+    <button class="nav-btn" data-view="comparisons" onclick="navigate('comparisons')">المقارنات</button>
+    <button class="nav-btn" data-view="flashcards" onclick="navigate('flashcards')">بطاقات المراجعة</button>
+    <button class="nav-btn" data-view="quizzes" onclick="navigate('quizzes')">الاختبارات</button>
+    <button class="nav-btn" data-view="glossary" onclick="navigate('glossary')">القاموس</button>
+  </nav>
+  <div class="header-actions">
+    <input type="text" class="search-box" id="globalSearch" placeholder="ابحث في الدروس والأبحاث..." oninput="handleSearch(this.value)" />
+    <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="تبديل المظهر الفاتح/الداكن">🌙</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="progress-card">
+      <div class="progress-header">
+        <span>إنجازك الأكاديمي</span>
+        <span id="progressText">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div id="xpBadge" style="font-size:0.78rem;color:var(--text-muted);margin-top:6px;">نقاط المختبر: 0 XP</div>
+    </div>
+    <div class="sidebar-label">الوحدات التعليمية (13 وحدة)</div>
+    <div id="sidebarUnits"></div>
+    <div class="sidebar-divider"></div>
+    <div style="display:flex;flex-direction:column;gap:5px;">
+      <button class="unit-btn" onclick="navigate('labs')">🧪 المختبرات التفاعلية (8)</button>
+      <button class="unit-btn" onclick="navigate('research')">📄 مكتبة الأبحاث العلمية</button>
+      <button class="unit-btn" onclick="navigate('comparisons')">⚖️ جداول المقارنات</button>
+      <button class="unit-btn" onclick="navigate('flashcards')">🗂️ بطاقات المراجعة السريعة</button>
+      <button class="unit-btn" onclick="navigate('quizzes')">📝 بنك الاختبارات</button>
+      <button class="unit-btn" onclick="navigate('glossary')">📖 قاموس المصطلحات</button>
+    </div>
+  </aside>
+
+  <main id="app"></main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="data.js"></script>
+<script src="labs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
